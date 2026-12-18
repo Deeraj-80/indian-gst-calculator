@@ -267,6 +267,36 @@
           Note: Standard rules apply Intra-State sales as CGST + SGST (50:50), Inter-State sales as IGST (full rate), and eligible Union Territories as CGST + UTGST (50:50). For gold jewellery, some jewellers bill 3% on the combined subtotal instead of 3% on gold + 5% on making charges—check the itemized invoice.
         </p>
       </section>
+
+      <!-- User Note Section (Editable on Web, Rendered Cleanly in Print/PDF) -->
+      <section class="lg:col-span-12 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl print-card no-print">
+        <div class="flex items-center justify-between mb-2">
+          <label for="userNoteInput" class="text-sm font-semibold uppercase tracking-wider text-slate-400">
+            Add Note (Included in Print / PDF)
+          </label>
+          <button
+            id="clearNoteBtn"
+            type="button"
+            class="text-xs text-slate-400 hover:text-rose-400 transition"
+          >
+            Clear Note
+          </button>
+        </div>
+        <textarea
+          id="userNoteInput"
+          rows="3"
+          placeholder="Add customer name, invoice number, item description, billing address, or remarks to include on the printed PDF..."
+          class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"
+        ></textarea>
+      </section>
+
+      <!-- Print-Only Note Display (Only shown in PDF when note is non-empty) -->
+      <section id="printNoteSection" class="lg:col-span-12 hidden print-card rounded-2xl p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">
+          Notes / Additional Information
+        </h2>
+        <p id="printNoteText" class="text-sm text-gray-800 whitespace-pre-wrap leading-relaxed"></p>
+      </section>
     </div>
 
     <!-- Footer -->
@@ -284,6 +314,72 @@
         </a>
       </p>
     </footer>
+  </div>
+
+  <!-- Floating Normal Calculator (Bottom-Right Corner, Hidden in Print/PDF) -->
+  <div class="fixed bottom-5 right-5 z-50 no-print flex flex-col items-end">
+    <!-- Calculator Pop-up Panel -->
+    <div
+      id="miniCalcPanel"
+      class="hidden mb-3 w-72 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-4"
+    >
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+          Normal Calculator
+        </span>
+        <button
+          id="closeMiniCalc"
+          type="button"
+          class="text-slate-400 hover:text-white text-sm font-bold px-1.5 py-0.5 rounded-lg hover:bg-slate-800 transition"
+          aria-label="Close calculator"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Display -->
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 mb-3 text-right overflow-hidden">
+        <div id="calcExpr" class="text-xs text-slate-500 h-4 truncate"></div>
+        <div id="calcDisplay" class="text-2xl font-bold text-white truncate">0</div>
+      </div>
+
+      <!-- Keypad -->
+      <div class="grid grid-cols-4 gap-2 text-sm font-semibold">
+        <button type="button" data-calc="AC" class="py-2.5 rounded-xl bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 transition">AC</button>
+        <button type="button" data-calc="DEL" class="py-2.5 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 transition">&#9003;</button>
+        <button type="button" data-calc="%" class="py-2.5 rounded-xl bg-slate-800 text-indigo-300 hover:bg-slate-700 transition">%</button>
+        <button type="button" data-calc="/" class="py-2.5 rounded-xl bg-indigo-600/30 text-indigo-200 hover:bg-indigo-600/50 transition">&divide;</button>
+
+        <button type="button" data-calc="7" class="py-2.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">7</button>
+        <button type="button" data-calc="8" class="py-2.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">8</button>
+        <button type="button" data-calc="9" class="py-2.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">9</button>
+        <button type="button" data-calc="*" class="py-2.5 rounded-xl bg-indigo-600/30 text-indigo-200 hover:bg-indigo-600/50 transition">&times;</button>
+
+        <button type="button" data-calc="4" class="py-2.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">4</button>
+        <button type="button" data-calc="5" class="py-2.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">5</button>
+        <button type="button" data-calc="6" class="py-2.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">6</button>
+        <button type="button" data-calc="-" class="py-2.5 rounded-xl bg-indigo-600/30 text-indigo-200 hover:bg-indigo-600/50 transition">&minus;</button>
+
+        <button type="button" data-calc="1" class="py-2.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">1</button>
+        <button type="button" data-calc="2" class="py-2.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">2</button>
+        <button type="button" data-calc="3" class="py-2.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">3</button>
+        <button type="button" data-calc="+" class="py-2.5 rounded-xl bg-indigo-600/30 text-indigo-200 hover:bg-indigo-600/50 transition">+</button>
+
+        <button type="button" data-calc="0" class="col-span-2 py-2.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">0</button>
+        <button type="button" data-calc="." class="py-2.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">.</button>
+        <button type="button" data-calc="=" class="py-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-500 transition">=</button>
+      </div>
+    </div>
+
+    <!-- Toggle Button -->
+    <button
+      id="toggleMiniCalc"
+      type="button"
+      class="flex items-center gap-2 px-4 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-xl border border-indigo-400/30 transition"
+    >
+      <span>&#129518;</span>
+      <span>Calculator</span>
+    </button>
   </div>
 
   <script>
@@ -324,9 +420,26 @@
       printSupplySubtitle: document.getElementById('printSupplySubtitle'),
       printTimestamp: document.getElementById('printTimestamp'),
       printCategoryLabel: document.getElementById('printCategoryLabel'),
+      userNoteInput: document.getElementById('userNoteInput'),
+      clearNoteBtn: document.getElementById('clearNoteBtn'),
+      printNoteSection: document.getElementById('printNoteSection'),
+      printNoteText: document.getElementById('printNoteText'),
     };
 
     let lastCopyText = '';
+
+    function syncPrintNote() {
+      const note = els.userNoteInput.value.trim();
+      if (note) {
+        els.printNoteText.textContent = note;
+        els.printNoteSection.classList.remove('hidden');
+        els.printNoteSection.classList.add('print-only');
+      } else {
+        els.printNoteText.textContent = '';
+        els.printNoteSection.classList.add('hidden');
+        els.printNoteSection.classList.remove('print-only');
+      }
+    }
 
     function getSupplyLabels() {
       if (state.supply === 'intra') {
@@ -517,11 +630,12 @@
         }
       }
 
-      copyLines.push(
-        `Total Payable: ${inr(grandTotal)}`,
-        `Developer – Deeraj 80s`,
-        `Feedback / Issues: https://github.com/Deeraj-80`
-      );
+      copyLines.push(`Total Payable: ${inr(grandTotal)}`);
+      const note = els.userNoteInput.value.trim();
+      if (note) {
+        copyLines.push(`Note: ${note}`);
+      }
+      copyLines.push(`Developer – Deeraj 80s`, `Feedback / Issues: https://github.com/Deeraj-80`);
       lastCopyText = copyLines.join('\n');
 
       els.breakdownRows.innerHTML = rows.join('');
@@ -534,6 +648,8 @@
       els.barTax.style.width = `${taxPct.toFixed(1)}%`;
       els.barBaseLabel.textContent = `Base: ${basePct.toFixed(1)}%`;
       els.barTaxLabel.textContent = `GST: ${taxPct.toFixed(1)}%`;
+
+      syncPrintNote();
     }
 
     // Event Listeners
@@ -599,9 +715,14 @@
       });
     });
 
-    [els.amountInput, els.goldValueInput, els.makingChargesInput, els.combinedGoldToggle].forEach((el) => {
+    [els.amountInput, els.goldValueInput, els.makingChargesInput, els.combinedGoldToggle, els.userNoteInput].forEach((el) => {
       el.addEventListener('input', calculate);
       el.addEventListener('change', calculate);
+    });
+
+    els.clearNoteBtn.addEventListener('click', () => {
+      els.userNoteInput.value = '';
+      calculate();
     });
 
     els.copyBtn.addEventListener('click', async () => {
@@ -616,7 +737,80 @@
     });
 
     els.printBtn.addEventListener('click', () => {
+      syncPrintNote();
       window.print();
+    });
+
+    // Floating Normal Calculator Logic
+    const miniCalcPanel = document.getElementById('miniCalcPanel');
+    const toggleMiniCalc = document.getElementById('toggleMiniCalc');
+    const closeMiniCalc = document.getElementById('closeMiniCalc');
+    const calcDisplay = document.getElementById('calcDisplay');
+    const calcExpr = document.getElementById('calcExpr');
+    let calcBuffer = '';
+
+    toggleMiniCalc.addEventListener('click', () => {
+      miniCalcPanel.classList.toggle('hidden');
+    });
+
+    closeMiniCalc.addEventListener('click', () => {
+      miniCalcPanel.classList.add('hidden');
+    });
+
+    function safeEval(expr) {
+      const sanitized = expr.replace(/%/g, '/100');
+      if (!/^[0-9+\-*/().\s]+$/.test(sanitized)) return 'Error';
+      const result = Function(`"use strict"; return (${sanitized})`)();
+      if (!Number.isFinite(result)) return 'Error';
+      return Number(result.toFixed(8)).toString();
+    }
+
+    function handleCalcKey(key) {
+      if (key === 'AC') {
+        calcBuffer = '';
+        calcExpr.textContent = '';
+        calcDisplay.textContent = '0';
+        return;
+      }
+      if (key === 'DEL') {
+        calcBuffer = calcBuffer.slice(0, -1);
+        calcDisplay.textContent = calcBuffer || '0';
+        return;
+      }
+      if (key === '=') {
+        if (!calcBuffer) return;
+        const res = safeEval(calcBuffer);
+        calcExpr.textContent = calcBuffer + ' =';
+        calcDisplay.textContent = res;
+        calcBuffer = res === 'Error' ? '' : res;
+        return;
+      }
+      calcBuffer += key;
+      calcDisplay.textContent = calcBuffer;
+    }
+
+    document.querySelectorAll('[data-calc]').forEach((btn) => {
+      btn.addEventListener('click', () => handleCalcKey(btn.dataset.calc));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (miniCalcPanel.classList.contains('hidden')) return;
+      const tag = document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (/^[0-9+\-*/.%]$/.test(e.key)) {
+        e.preventDefault();
+        handleCalcKey(e.key);
+      } else if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault();
+        handleCalcKey('=');
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        handleCalcKey('DEL');
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        handleCalcKey('AC');
+      }
     });
 
     // Initial render
